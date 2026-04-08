@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route">
+    <sys_ux_app_route action="INSERT_OR_UPDATE">
+        <app_config display_value="test2">140f6752c352e690b1395375e4013114</app_config>
+        <description/>
+        <extension_point/>
+        <fields/>
+        <icon/>
+        <interoperable>false</interoperable>
+        <name>test2</name>
+        <optional_parameters/>
+        <order>0</order>
+        <parent_macroponent display_value="Portal App Shell (Deprecated)">b66bf1075b31101016fd7c1bf481c7a7</parent_macroponent>
+        <parent_macroponent_composition_element_id/>
+        <route_type>test2</route_type>
+        <screen_type display_value="test2">d82fe392c352e690b1395375e40131c8</screen_type>
+        <sys_class_name>sys_ux_app_route</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-25 10:22:22</sys_created_on>
+        <sys_id>e82fa792c352e690b1395375e401315e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>test2</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_app_route_e82fa792c352e690b1395375e401315e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-25 10:22:22</sys_updated_on>
+    </sys_ux_app_route>
+    <sys_translated_text action="delete_multiple" query="documentkey=e82fa792c352e690b1395375e401315e"/>
+</record_update>

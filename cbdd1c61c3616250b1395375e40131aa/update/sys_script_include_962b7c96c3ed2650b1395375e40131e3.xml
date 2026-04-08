@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1739800_estimato.EstIntegration</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>EstIntegration</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/*var EstIntegration = Class.create();
+EstIntegration.prototype = {
+   initialize: function() {
+   },
+
+   sendToXactly: function(sys_id) {
+        var rec = new GlideRecord('x_1739800_estimato_opportunitytest'); // ]]>🔁<![CDATA[ Replace with your table name
+        if (!rec.get(sys_id)) {
+            return 'Record not found';
+        }
+
+       var payloadArr = [{
+            amount: rec.amount + '',
+            amountUnitType:'USD',
+            incentiveDate: gs.dateGenerate(rec.incentive_date, '00:00:00'),
+            orderType: rec.order_type + '',
+            userEmail: rec.user_email + ''
+        }];
+
+
+        try {
+            var r = new sn_ws.RESTMessageV2('EstimatorTest', 'Estimate');
+            r.setRequestBody(JSON.stringify(payloadArr));
+            var response = r.execute();
+            var responseBody = response.getBody();
+            var httpStatus = response.getStatusCode();
+ 
+            // ]]>🔁<![CDATA[ Replace 'api_response' with the actual field to save response in your table
+            rec.commistion = responseBody;
+			/*var parsed = JSON.parse(responseBody);
+            if (parsed && parsed.length > 0) {
+                var commission = parsed[0].totalCommissions || 0;
+                var bonus = parsed[0].totalBonus || 0;
+
+                rec.commistion = commission;
+                rec.bonus = bonus;
+                rec.update();
+
+                return 'Success! Commission: ' + commission + ', Bonus: ' + bonus;
+			} else {
+                return 'API call successful, but no data returned.';
+            }*/	
+/*			rec.update();
+			return 'API call successful.';
+        } catch (ex) {
+            gs.error('Error sending to Xactly: ' + ex.message);
+            return 'Error occurred: ' + ex.message;
+        }
+   },
+
+   type: 'EstIntegration'
+}; 
+//new code for parsing
+var EstIntegration = Class.create();
+EstIntegration.prototype = {
+   initialize: function() {
+   },
+
+   sendToXactly: function(sys_id) {
+        var rec = new GlideRecord('x_1739800_estimato_opportunitytest'); 
+        if (!rec.get(sys_id)) {
+            return 'Record not found';
+        }
+
+       var payloadArr = [{
+            amount: rec.amount + '',
+            amountUnitType:'USD',
+            incentiveDate: gs.dateGenerate(rec.incentive_date, '00:00:00'),
+            orderType: rec.order_type + '',
+            userEmail: rec.user_email + ''
+        }];
+
+
+        try {
+			var r = new sn_ws.RESTMessageV2('EstimatorTest', 'Estimate');
+			r.setRequestBody(JSON.stringify(payloadArr));
+			var response = r.execute();
+			var responseBody = response.getBody();
+			var httpStatus = response.getStatusCode();
+
+			// Parse the JSON response
+			var parsedResponse = JSON.parse(responseBody);
+
+			if (parsedResponse) {
+				var totalCommission = parsedResponse.totalCommissions || 0;
+				var totalBonus = parsedResponse.totalBonus || 0;
+				var totalIncentive = parsedResponse.totalIncentives || 0;
+				// Assuming 'rec' is a GlideRecord object for the record you want to update
+				rec.commistion = totalCommission; // Assign the commission value to the 'commistion' field
+				rec.bonus = totalBonus;    
+				rec.incentives = totalIncentive;       // Assign the bonus value to the 'bonus' field
+				rec.update();
+
+				return 'Success! Total Commission: ' + totalCommission + ', Total Bonus: ' + totalBonus +',Total Incentives: '+totalIncentive;
+			} else {
+				gs.logError('API call successful, but could not parse the response body.', 'Xactly Integration');
+				return 'API call successful, but could not parse the response.';
+			}
+		} catch (ex) {
+			gs.error('Error sending to Xactly: ' + ex.message);
+			return 'Error occurred: ' + ex.message;
+		}
+   },
+
+   type: 'EstIntegration'
+}; */
+
+/*
+var EstIntegration = Class.create();
+EstIntegration.prototype = {
+	initialize: function () {},
+
+	sendToXactly: function (sys_id) {
+    	var record = new GlideRecord('x_1760362_estima_0_opportunity_test');
+    	if (!record.get(sys_id)) {
+        	return 'OpportunityTest record not found';
+    	}
+
+    	// Step 1: Get user mapping
+    	var userMap = new GlideRecord('x_1739800_estimato_usermap'); 
+    	userMap.addQuery('user', gs.getUserID());
+    	userMap.query();
+
+    	if (!userMap.next()) {
+        	return 'No user mapping found for current user';
+    	}
+
+    	var mapId = userMap.getValue('map_id');
+
+    	// Step 2: Fetch field mappings
+    	var fieldMapGR = new GlideRecord('x_1739800_estimato_mapfield');
+    	fieldMapGR.addQuery('map_id', mapId);
+    	fieldMapGR.query();
+
+    	var payload = {};
+
+    	while (fieldMapGR.next()) {
+        	var apiField = fieldMapGR.getValue('incent_feild');
+        	var snField = fieldMapGR.getValue('opportunity_feild');
+
+        	if (record.isValidField(snField)) {
+            	var value = record.getValue(snField);
+            	payload[apiField] = value;
+        	}
+    	}
+
+    	if (payload['incentiveDate']) {
+        	payload['incentiveDate'] = gs.dateGenerate(payload['incentiveDate'], '00:00:00');
+    	}
+
+    	try {
+        	var r = new sn_ws.RESTMessageV2('Xactly Estimator API', 'Estimate');
+        	r.setRequestBody(JSON.stringify([payload]));
+        	var response = r.execute();
+        	var responseBody = response.getBody();
+        	var statusCode = response.getStatusCode();
+
+        	var parsed = JSON.parse(responseBody);
+        	if (parsed) {
+            	var commission = parsed.totalCommissions || 0;
+            	var bonus = parsed.totalBonus || 0;
+            	var incentive = parsed.totalIncentives || 0;
+
+            	record.commision = commission;
+            	record.bonus = bonus;
+            	record.incentive = incentive;
+            	record.update();
+
+            	return 'Commission: ' + commission + ', Bonus: ' + bonus + ', Incentive: ' + incentive;
+        	} else {
+            	return 'API call succeeded, but response is empty. Raw: ' + responseBody;
+        	}
+    	} catch (ex) {
+        	gs.error('Xactly API call failed: ' + ex.message);
+        	return 'Error occurred: ' + ex.message;
+    	}
+	},
+
+	type: 'EstIntegration'
+};
+*/
+/* working code
+var EstIntegration = Class.create();
+EstIntegration.prototype = {
+   initialize: function () {},
+
+   sendToXactly: function (sys_id) {
+   	gs.info('[EstIntegration] Starting sendToXactly with sys_id: ' + sys_id);
+
+   	if (!sys_id) {
+       	gs.error('[EstIntegration] sys_id is blank or undefined!');
+       	return 'Invalid sys_id provided.';
+   	}
+
+   	// Step 1: Load Opportunity record
+   	var record = new GlideRecord('x_1739800_estimato_opportunitytest');
+   	if (!record.get(sys_id)) {
+       	gs.error('[EstIntegration] OpportunityTest record not found for sys_id: ' + sys_id);
+       	return 'OpportunityTest record not found';
+   	}
+
+   	// Step 2: Get user mapping
+   	var userMap = new GlideRecord('x_1739800_estimato_usermap');
+   	userMap.addQuery('user', gs.getUserID());
+   	userMap.query();
+
+   	if (!userMap.next()) {
+       	gs.error('[EstIntegration] No user mapping found for current user: ' + gs.getUserID());
+       	return 'No user mapping found for current user';
+   	}
+
+   	var mapId = userMap.getUniqueValue(); // Using sys_id if map_id in mapfield is a reference
+   	gs.info('[EstIntegration] Found user mapping. mapId (sys_id): ' + mapId);
+
+   	// Step 3: Fetch field mappings
+   	var fieldMapGR = new GlideRecord('x_1739800_estimato_mapfield');
+   	fieldMapGR.addQuery('map_id', mapId); // Assuming 'map_id' is a reference field
+   	fieldMapGR.query();
+
+   	var payload = {};
+   	var mappingCount = 0;
+
+   	while (fieldMapGR.next()) {
+       	var apiField = fieldMapGR.getValue('incent_feild');
+       	var snField = fieldMapGR.getValue('opportunity_feild');
+       	gs.info('[EstIntegration] Processing mapping: apiField="' + apiField + '", snField="' + snField + '"');
+
+       	if (!snField) {
+           	gs.error('[EstIntegration] Blank opportunity_feild in mapping. Skipping.');
+           	continue;
+       	}
+       	if (!record.isValidField(snField)) {
+           	gs.error('[EstIntegration] Field "' + snField + '" does not exist on OpportunityTest table. Skipping.');
+           	continue;
+       	}
+       	if (!apiField) {
+           	gs.error('[EstIntegration] Blank incent_feild in mapping. Skipping.');
+           	continue;
+       	}
+
+       	var value = record.getValue(snField);
+       	payload[apiField] = value;
+       	mappingCount++;
+       	gs.info('[EstIntegration] Mapped "' + snField + '" to API field "' + apiField + '" with value: ' + value);
+   	}
+
+   	if (mappingCount === 0) {
+       	gs.error('[EstIntegration] No valid field mappings found. Aborting.');
+       	return 'No valid field mappings found for user mapping.';
+   	}
+
+   	// Optional date adjustment
+   	if (payload['incentiveDate']) {
+       	payload['incentiveDate'] = gs.dateGenerate(payload['incentiveDate'], '00:00:00');
+       	gs.info('[EstIntegration] Adjusted incentiveDate: ' + payload['incentiveDate']);
+   	}
+
+   	// Step 4: Send to Xactly
+   	try {
+       	gs.info('[EstIntegration] Sending payload to Xactly: ' + JSON.stringify([payload]));
+       	var r = new sn_ws.RESTMessageV2('EstimatorTest', 'Estimate');
+       	r.setRequestBody(JSON.stringify([payload]));
+       	var response = r.execute();
+
+       	var responseBody = response.getBody();
+       	var statusCode = response.getStatusCode();
+       	gs.info('[EstIntegration] Xactly API response status: ' + statusCode + ', body: ' + responseBody);
+
+       	var parsed = {};
+       	try {
+           	parsed = JSON.parse(responseBody);
+       	} catch (e) {
+           	gs.error('[EstIntegration] Failed to parse response JSON: ' + e.message + '. Raw body: ' + responseBody);
+           	return 'API call succeeded, but could not parse response. Raw: ' + responseBody;
+       	}
+
+       	if (parsed) {
+           	var commission = parsed.totalCommissions || 0;
+           	var bonus = parsed.totalBonus || 0;
+           	var incentive = parsed.totalIncentives || 0;
+
+           	record.commision = commission;
+           	record.bonus = bonus;
+           	record.incentive = incentive;
+           	record.update();
+
+           	gs.info('[EstIntegration] Updated record with Commission: ' + commission + ', Bonus: ' + bonus + ', Incentive: ' + incentive);
+           	return 'Commission: ' + commission + ', Bonus: ' + bonus + ', Incentive: ' + incentive;
+       	} else {
+           	gs.error('[EstIntegration] API call succeeded, but response is empty or invalid. Raw: ' + responseBody);
+           	return 'API call succeeded, but response is empty. Raw: ' + responseBody;
+       	}
+   	} catch (ex) {
+       	gs.error('[EstIntegration] Xactly API call failed: ' + ex.message);
+       	return 'Error occurred: ' + ex.message;
+   	}
+   },
+
+   type: 'EstIntegration'
+};
+*/
+var EstIntegration = Class.create();
+EstIntegration.prototype = {
+   initialize: function () {},
+
+   // Helper to create a JSON string with keys in the desired order
+   _orderedPayloadString: function(payloadObj, order) {
+      var ordered = {};
+      for (var i = 0; i < order.length; i++) {
+         var key = order[i];
+         if (payloadObj.hasOwnProperty(key)) {
+            ordered[key] = payloadObj[key];
+         }
+      }
+      // Add any keys not in the order array at the end
+      for (var otherKey in payloadObj) {
+         if (payloadObj.hasOwnProperty(otherKey) && order.indexOf(otherKey) === -1) {
+            ordered[otherKey] = payloadObj[otherKey];
+         }
+      }
+      return JSON.stringify([ordered]);
+   },
+   
+
+   sendToXactly: function (sys_id) {
+      gs.info('[EstIntegration] Starting sendToXactly with sys_id: ' + sys_id);
+
+      if (!sys_id) {
+         gs.error('[EstIntegration] sys_id is blank or undefined!');
+         return 'Invalid sys_id provided.';
+      }
+
+      // Step 1: Load Opportunity record
+      var record = new GlideRecord('x_1739800_estimato_opportunitytest');
+      if (!record.get(sys_id)) {
+         gs.error('[EstIntegration] OpportunityTest record not found for sys_id: ' + sys_id);
+         return 'OpportunityTest record not found';
+      }
+
+      // Step 2: Get user mapping
+      var userMap = new GlideRecord('x_1739800_estimato_usermap');
+      userMap.addQuery('user', gs.getUserID());
+      userMap.query();
+
+      if (!userMap.next()) {
+         gs.error('[EstIntegration] No user mapping found for current user: ' + gs.getUserID());
+         return 'No user mapping found for current user';
+      }
+
+      var mapId = userMap.getUniqueValue(); // Using sys_id if map_id in mapfield is a reference
+      gs.info('[EstIntegration] Found user mapping. mapId (sys_id): ' + mapId);
+
+      // Step 3: Fetch field mappings
+      var fieldMapGR = new GlideRecord('x_1739800_estimato_mapfield');
+      fieldMapGR.addQuery('map_id', mapId); // Assuming 'map_id' is a reference field
+      fieldMapGR.query();
+
+      var payload = {};
+      var mappingCount = 0;
+
+      while (fieldMapGR.next()) {
+         var apiField = fieldMapGR.getValue('incent_feild');
+         var snField = fieldMapGR.getValue('opportunity_feild');
+         gs.info('[EstIntegration] Processing mapping: apiField="' + apiField + '", snField="' + snField + '"');
+
+         if (!snField) {
+            gs.error('[EstIntegration] Blank opportunity_feild in mapping. Skipping.');
+            continue;
+         }
+         if (!record.isValidField(snField)) {
+            gs.error('[EstIntegration] Field "' + snField + '" does not exist on OpportunityTest table. Skipping.');
+            continue;
+         }
+         if (!apiField) {
+            gs.error('[EstIntegration] Blank incent_feild in mapping. Skipping.');
+            continue;
+         }
+
+         var value = record.getValue(snField);
+         payload[apiField] = value;
+         mappingCount++;
+         gs.info('[EstIntegration] Mapped "' + snField + '" to API field "' + apiField + '" with value: ' + value);
+      }
+
+      if (mappingCount === 0) {
+         gs.error('[EstIntegration] No valid field mappings found. Aborting.');
+         return 'No valid field mappings found for user mapping.';
+      }
+
+      // Optional date adjustment
+      if (payload['incentiveDate']) {
+         payload['incentiveDate'] = gs.dateGenerate(payload['incentiveDate'], '00:00:00');
+         gs.info('[EstIntegration] Adjusted incentiveDate: ' + payload['incentiveDate']);
+      }
+
+      // ---- Set your desired field order here ----
+      var keyOrder = [
+         "Amount", 
+         "Amount UnitType", 
+         "orderType", 
+         "incentiveDate", 
+         "userEmail"
+      ];
+      // ------------------------------------------
+
+      // Step 4: Send to Xactly
+      try {
+         var payloadString = this._orderedPayloadString(payload, keyOrder);
+         gs.info('[EstIntegration] Sending payload to Xactly: ' + payloadString);
+
+         var r = new sn_ws.RESTMessageV2('EstimatorTest', 'Estimate');
+         r.setRequestBody(payloadString);
+         var response = r.execute();
+
+         var responseBody = response.getBody();
+         var statusCode = response.getStatusCode();
+         gs.info('[EstIntegration] Xactly API response status: ' + statusCode + ', body: ' + responseBody);
+
+         var parsed = {};
+         try {
+            parsed = JSON.parse(responseBody);
+         } catch (e) {
+            gs.error('[EstIntegration] Failed to parse response JSON: ' + e.message + '. Raw body: ' + responseBody);
+            return 'API call succeeded, but could not parse response. Raw: ' + responseBody;
+         }
+
+         if (parsed) {
+            var commission = parsed.totalCommissions || 0;
+            var bonus = parsed.totalBonus || 0;
+            var incentive = parsed.totalIncentives || 0;
+
+            record.commistion = commission;
+            record.bonus = bonus;
+            record.incentives = incentive;
+            record.update();
+
+            gs.info('[EstIntegration] Updated record with Commission: ' + commission + ', Bonus: ' + bonus + ', Incentive: ' + incentive);
+            return 'Commission: ' + commission + ', Bonus: ' + bonus + ', Incentive: ' + incentive;
+         } else {
+            gs.error('[EstIntegration] API call succeeded, but response is empty or invalid. Raw: ' + responseBody);
+            return 'API call succeeded, but response is empty. Raw: ' + responseBody;
+         }
+      } catch (ex) {
+         gs.error('[EstIntegration] Xactly API call failed: ' + ex.message);
+         return 'Error occurred: ' + ex.message;
+      }
+   },
+
+   type: 'EstIntegration'
+   
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-05-18 14:29:30</sys_created_on>
+        <sys_id>962b7c96c3ed2650b1395375e40131e3</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>EstIntegration</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_script_include_962b7c96c3ed2650b1395375e40131e3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-02 07:53:14</sys_updated_on>
+    </sys_script_include>
+</record_update>

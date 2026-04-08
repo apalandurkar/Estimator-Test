@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1739800_estimato.CA_XactlyEstimatorData</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>CA_XactlyEstimatorData</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CA_XactlyEstimatorData = Class.create();
+CA_XactlyEstimatorData.prototype = {
+    initialize: function () {},
+
+    getEstimatorData: function () {
+        var response = {
+            incentiveAttainment: { current: 40, estimated: 100 },
+            commissionEarnings: { current: 50, estimatedTotal: 100, earned: 0 },
+            bonusEarnings: { current: 60, estimatedTotal: 100, earned: 0 }
+        };
+
+        var gr = new GlideRecord('x_1739800_estimato_opportunitytest');
+       // gr.addQuery('active', true);
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(1);
+        gr.query();
+
+        if (gr.next()) {
+            response.incentiveAttainment.current = parseFloat(gr.getValue('incentives'));
+            response.incentiveAttainment.estimated = 100;
+
+            response.commissionEarnings.current = parseFloat(gr.getValue('commistion'));
+            response.commissionEarnings.estimatedTotal = parseFloat(gr.getValue('commistion')) || 100;
+            response.commissionEarnings.earned = parseFloat(gr.getValue('commistion')) || 0;
+
+            response.bonusEarnings.current = parseFloat(gr.getValue('bonus')) || 0;
+            response.bonusEarnings.estimatedTotal = parseFloat(gr.getValue('bonus')) || 100;
+            response.bonusEarnings.earned = parseFloat(gr.getValue('bonus')) || 0;
+        }
+
+        return response;
+    }
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-07-08 04:59:36</sys_created_on>
+        <sys_id>92a0e5e6c3aaea10b1395375e4013115</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>CA_XactlyEstimatorData</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_script_include_92a0e5e6c3aaea10b1395375e4013115</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-07-08 06:42:27</sys_updated_on>
+    </sys_script_include>
+</record_update>

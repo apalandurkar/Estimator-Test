@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_search_profile_ais_search_source_m2m">
+    <ais_search_profile_ais_search_source_m2m action="INSERT_OR_UPDATE">
+        <exclude_attachments_in_now_assist_genius_results>false</exclude_attachments_in_now_assist_genius_results>
+        <exclude_in_now_assist_genius_results>false</exclude_in_now_assist_genius_results>
+        <exclude_in_regular_search>false</exclude_in_regular_search>
+        <profile display_value="estimatortest Search Profile">825d8d91a08a2e10c091c1c2038ee5df</profile>
+        <search_source display_value="Oauth Tokens">c06d81d1c38a2e10b1395375e40131be</search_source>
+        <sys_class_name>ais_search_profile_ais_search_source_m2m</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-09 09:46:02</sys_created_on>
+        <sys_id>046d81d1c38a2e10b1395375e40131c1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>estimatortest Search Profile.Oauth Tokens</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>ais_search_profile_ais_search_source_m2m_046d81d1c38a2e10b1395375e40131c1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-09 09:46:02</sys_updated_on>
+    </ais_search_profile_ais_search_source_m2m>
+</record_update>

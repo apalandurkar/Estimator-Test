@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_search_filter">
+    <sys_search_filter action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <ais_search_source display_value="UserMap">186d05d1c38a2e10b1395375e401314c</ais_search_source>
+        <label>UserMap</label>
+        <name>UserMap</name>
+        <order>400</order>
+        <search_context_config display_value="Estimator_Test AI Search Configuration">825d8d91ee8a2e102dd4d40abb62fcd8</search_context_config>
+        <sys_class_name>sys_search_filter</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-09 09:46:03</sys_created_on>
+        <sys_id>186d05d1c38a2e10b1395375e4013154</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>UserMap</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_search_filter_186d05d1c38a2e10b1395375e4013154</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-09 09:46:03</sys_updated_on>
+    </sys_search_filter>
+</record_update>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1739800_estimato.XactlyEstimatorAjax</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>XactlyEstimatorAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var XactlyEstimatorAjax = Class.create();
+XactlyEstimatorAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+  getEstimatorData: function() {
+    var sys_id = this.getParameter('sysparm_sys_id');
+    if (!sys_id) return JSON.stringify({ error: 'Missing sys_id' });
+
+    var gr = new GlideRecord('x_1739800_estimato_opportunitytest');
+    if (!gr.get(sys_id)) return JSON.stringify({ error: 'Record not found' });
+
+    var data = {
+      commission: parseFloat(gr.getValue('commission')) || 0,
+      bonus: parseFloat(gr.getValue('bonus')) || 0,
+      incentives: parseFloat(gr.getValue('incentives')) || 0,
+      attainment: parseFloat(gr.getValue('attainment_percent')) || 0,
+      total: parseFloat(gr.getValue('estimated_total')) || 0
+    };
+
+    return JSON.stringify(data);
+  }
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-09 05:01:01</sys_created_on>
+        <sys_id>37ebcc11c3462e10b1395375e4013157</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>XactlyEstimatorAjax</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_script_include_37ebcc11c3462e10b1395375e4013157</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-09 05:01:01</sys_updated_on>
+    </sys_script_include>
+</record_update>

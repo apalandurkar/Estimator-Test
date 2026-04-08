@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_message">
+    <sys_ui_message action="INSERT_OR_UPDATE">
+        <application>x_1739800_estimato</application>
+        <code>ja</code>
+        <commented_message/>
+        <key>poc.test.label</key>
+        <language>ja</language>
+        <message>こんにちは世界 - 日本語</message>
+        <sys_class_name>sys_ui_message</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-17 09:49:24</sys_created_on>
+        <sys_id>7fe55e85c3157610b1395375e401311e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>poc.test.label</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ui_message_7fe55e85c3157610b1395375e401311e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-17 09:49:24</sys_updated_on>
+    </sys_ui_message>
+</record_update>

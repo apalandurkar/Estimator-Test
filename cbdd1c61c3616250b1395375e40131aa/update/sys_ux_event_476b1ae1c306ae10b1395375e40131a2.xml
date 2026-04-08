@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_event">
+    <sys_ux_event action="INSERT_OR_UPDATE">
+        <description/>
+        <event_name>UXR_APP_SHELL_DATA_SOURCE_1_REFRESH_RELAY_ccd20ee1c382ae10b1395375e401315f</event_name>
+        <explicit_api_name/>
+        <interfaces/>
+        <label>UXR App Shell Data Source 1 REFRESH Relay (Default)</label>
+        <props>[]</props>
+        <required_translations>[ ]</required_translations>
+        <schema_version>1.0.0</schema_version>
+        <sys_class_name>sys_ux_event</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-10 10:37:10</sys_created_on>
+        <sys_id>476b1ae1c306ae10b1395375e40131a2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>UXR App Shell Data Source 1 REFRESH Relay (Default)</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_event_476b1ae1c306ae10b1395375e40131a2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-10 10:37:10</sys_updated_on>
+    </sys_ux_event>
+    <sys_translated_text action="delete_multiple" query="documentkey=476b1ae1c306ae10b1395375e40131a2"/>
+</record_update>

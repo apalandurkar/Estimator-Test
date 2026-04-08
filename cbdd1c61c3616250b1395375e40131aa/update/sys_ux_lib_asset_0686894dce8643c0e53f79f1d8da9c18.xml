@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_lib_asset">
+    <sys_ux_lib_asset action="INSERT_OR_UPDATE">
+        <bundled_asset>false</bundled_asset>
+        <category>component</category>
+        <checksum>e0107bcb0be659156ba535c6c6a0e1a9</checksum>
+        <config_option/>
+        <content>import*as e from"/uxasset/externals/@servicenow/ui-renderer-snabbdom/index.jsdbx";
+import*as t from"/uxasset/externals/@servicenow/ui-core/index.jsdbx";
+/*__ESM_BODY_START__*/
+var a={954:(e,t,a)=&gt;{a.r(t),a.d(t,{default:()=&gt;l});var r=a(810),o=a.n(r),n=a(59),s=a.n(n)()(o());s.push([e.id,"canvas{border:1px solid #ccc;display:block;height:300px;width:300px}",""]);const l=s},59:e=&gt;{e.exports=function(e){var t=[];return t.toString=function(){return this.map(function(t){var a="",r=void 0!==t[5];return t[4]&amp;&amp;(a+="@supports (".concat(t[4],") {")),t[2]&amp;&amp;(a+="@media ".concat(t[2]," {")),r&amp;&amp;(a+="@layer".concat(t[5].length&gt;0?" ".concat(t[5]):""," {")),a+=e(t),r&amp;&amp;(a+="}"),t[2]&amp;&amp;(a+="}"),t[4]&amp;&amp;(a+="}"),a}).join("")},t.i=function(e,a,r,o,n){"string"==typeof e&amp;&amp;(e=[[null,e,void 0]]);var s={};if(r)for(var l=0;l&lt;this.length;l++){var u=this[l][0];null!=u&amp;&amp;(s[u]=!0)}for(var d=0;d&lt;e.length;d++){var c=[].concat(e[d]);r&amp;&amp;s[c[0]]||(void 0!==n&amp;&amp;(void 0===c[5]||(c[1]="@layer".concat(c[5].length&gt;0?" ".concat(c[5]):""," {").concat(c[1],"}")),c[5]=n),a&amp;&amp;(c[2]?(c[1]="@media ".concat(c[2]," {").concat(c[1],"}"),c[2]=a):c[2]=a),o&amp;&amp;(c[4]?(c[1]="@supports (".concat(c[4],") {").concat(c[1],"}"),c[4]=o):c[4]="".concat(o)),t.push(c))}},t}},810:e=&gt;{e.exports=function(e){return e[1]}},871:(e,t,a)=&gt;{var r=a(954);r&amp;&amp;r.__esModule&amp;&amp;(r=r.default),e.exports="string"==typeof r?r:r.toString()}},r={};function o(e){var t=r[e];if(void 0!==t)return t.exports;var n=r[e]={id:e,exports:{}};return a[e](n,n.exports,o),n.exports}o.n=e=&gt;{var t=e&amp;&amp;e.__esModule?()=&gt;e.default:()=&gt;e;return o.d(t,{a:t}),t},o.d=(e,t)=&gt;{for(var a in t)o.o(t,a)&amp;&amp;!o.o(e,a)&amp;&amp;Object.defineProperty(e,a,{enumerable:!0,get:t[a]})},o.o=(e,t)=&gt;Object.prototype.hasOwnProperty.call(e,t),o.r=e=&gt;{"undefined"!=typeof Symbol&amp;&amp;Symbol.toStringTag&amp;&amp;Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})};var n={};o.r(n);const s=(e=&gt;{var t={};return o.d(t,e),t})({createElement:()=&gt;{const t=e.default&amp;&amp;e.__esModule;return t?e.default.createElement:e.createElement||e.default&amp;&amp;e.default.createElement},default:()=&gt;{const t=e.default&amp;&amp;e.__esModule;return t?e.default&amp;&amp;e.default.default?e.default.default:e.default:t?e.default.default:e.default?e.default.default?e.default.default:e.default:e}});const l=(e=&gt;{var t={};return o.d(t,e),t})({createCustomElement:()=&gt;{const e=t.default&amp;&amp;t.__esModule;return e?t.default.createCustomElement:t.createCustomElement||t.default&amp;&amp;t.default.createCustomElement},i18n:()=&gt;{const e=t.default&amp;&amp;t.__esModule;return e?t.default.i18n:t.i18n||t.default&amp;&amp;t.default.i18n}});var u=o(871),d=o.n(u);const c="FETCH_MESSAGE_ACTION";(0,l.createCustomElement)("x-1739800-test-ui",{renderer:{type:s.default},properties:{messageKey:{default:""}},initialState:{message:"Loading..."},actionHandlers:{NOW_CONNECTED:e=&gt;{let{dispatch:t,properties:a}=e;a.messageKey?t(c):t("UPDATE_MESSAGE",{value:"No message key provided."})},[c]:(0,l.i18n)({keys:[e=&gt;{let{properties:t}=e;return t.messageKey}],successActionType:"FETCH_SUCCESS",errorActionType:"FETCH_ERROR"}),FETCH_SUCCESS:e=&gt;{let{action:t,dispatch:a}=e;const{result:r}=t.payload;a("UPDATE_MESSAGE",{value:Object.values(r)[0]||"Key not found"})},FETCH_ERROR:e=&gt;{let{dispatch:t,properties:a}=e;console.error(`Failed to fetch i18n message for key: ${a.messageKey}`),t("UPDATE_MESSAGE",{value:`Error loading key: ${a.messageKey}`})},UPDATE_MESSAGE:e=&gt;{let{action:t,updateState:a}=e;a({message:t.payload.value})}},view:e=&gt;{const{message:t}=e;return(0,s.createElement)("div",{className:"simple-label"},t)},styles:d()}),window.__TECTONIC__test_ui=n;
+/*__ESM_BODY_END__*/
+//# sourceMappingURL=/uxasset/externals/test-ui/index.min.js.map.jsdbx</content>
+        <content_meta>{"tectonicVersion":"27.4.5","imports":[{"kind":"import-statement","path":"/uxasset/externals/@servicenow/ui-core/index.jsdbx"},{"kind":"import-statement","path":"/uxasset/externals/@servicenow/ui-renderer-snabbdom/index.jsdbx"}],"exports":[]}</content_meta>
+        <dependencies/>
+        <device_type/>
+        <es_module>true</es_module>
+        <is_attachment>false</is_attachment>
+        <mime_type>application/javascript</mime_type>
+        <name>test-ui/index</name>
+        <sys_class_name>sys_ux_lib_asset</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-05 06:30:43</sys_created_on>
+        <sys_id>0686894dce8643c0e53f79f1d8da9c18</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>test-ui/index</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_lib_asset_0686894dce8643c0e53f79f1d8da9c18</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-17 04:12:34</sys_updated_on>
+    </sys_ux_lib_asset>
+</record_update>

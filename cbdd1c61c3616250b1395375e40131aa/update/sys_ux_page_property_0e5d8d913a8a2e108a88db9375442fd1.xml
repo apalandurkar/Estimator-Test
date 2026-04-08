@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_page_property">
+    <sys_ux_page_property action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Tabs Configuration</description>
+        <name>chrome_tab</name>
+        <page display_value="Estimator_Test">465d8d91b58a2e103c9eabe394271ddf</page>
+        <required_translations>[ {
+  "message" : "New MapField",
+  "comment" : ""
+}, {
+  "message" : "New Oauth Tokens",
+  "comment" : ""
+}, {
+  "message" : "New OpportunityTest",
+  "comment" : ""
+}, {
+  "message" : "New UserMap",
+  "comment" : ""
+} ]</required_translations>
+        <route/>
+        <suffix/>
+        <sys_class_name>sys_ux_page_property</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-09 09:45:55</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>global</sys_domain_path>
+        <sys_id>0e5d8d913a8a2e108a88db9375442fd1</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>chrome_tab</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_page_property_0e5d8d913a8a2e108a88db9375442fd1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-09 09:46:00</sys_updated_on>
+        <type>json</type>
+        <unique_name>x_1739800_estimato.465d8d91b58a2e103c9eabe394271ddf.root.global.chrome_tab</unique_name>
+        <value>{"contextual":["record"],"newTabMenu":[{"label":{"translatable":true,"message":"New MapField"},"routeInfo":{"route":"record","fields":{"table":"x_1739800_estimato_mapfield","sysId":"-1"},"multiInstField":"sysId"},"condition":{"tableDescription":{"table":"x_1739800_estimato_mapfield","canCreate":true}}},{"label":{"translatable":true,"message":"New Oauth Tokens"},"routeInfo":{"route":"record","fields":{"table":"x_1739800_estimato_oauth_tokens","sysId":"-1"},"multiInstField":"sysId"},"condition":{"tableDescription":{"table":"x_1739800_estimato_oauth_tokens","canCreate":true}}},{"label":{"translatable":true,"message":"New OpportunityTest"},"routeInfo":{"route":"record","fields":{"table":"x_1739800_estimato_opportunitytest","sysId":"-1"},"multiInstField":"sysId"},"condition":{"tableDescription":{"table":"x_1739800_estimato_opportunitytest","canCreate":true}}},{"label":{"translatable":true,"message":"New UserMap"},"routeInfo":{"route":"record","fields":{"table":"x_1739800_estimato_usermap","sysId":"-1"},"multiInstField":"sysId"},"condition":{"tableDescription":{"table":"x_1739800_estimato_usermap","canCreate":true}}}],"maxMainTabLimit":10,"maxTotalSubTabLimit":30}</value>
+    </sys_ux_page_property>
+    <sys_translated_text action="delete_multiple" query="documentkey=0e5d8d913a8a2e108a88db9375442fd1"/>
+</record_update>

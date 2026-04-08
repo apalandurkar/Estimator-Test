@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="6d61ff2dc33d6a10b1395375e4013138" label="UserMap" max_length="40" name="x_1739800_estimato_usermap" text_index="true" type="collection">
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Map_Id" max_length="40" name="number" type="string"/>
+        <element label="Map Name" max_length="40" name="map_name" type="string"/>
+        <element display="true" label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

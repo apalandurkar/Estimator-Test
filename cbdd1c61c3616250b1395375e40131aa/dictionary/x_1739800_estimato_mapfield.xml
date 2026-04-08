@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="074277adc33d6a10b1395375e401319c" label="MapField" max_length="40" name="x_1739800_estimato_mapfield" text_index="true" type="collection">
+        <element label="Map Id" max_length="32" name="map_id" reference="x_1739800_estimato_usermap" type="reference"/>
+        <element label="Opportunity Field" max_length="40" name="opportunity_feild" type="string"/>
+        <element label="Incent Field" max_length="40" name="incent_feild" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element display="true" label="test" max_length="255" name="test" type="string"/>
+        <index name="index">
+            <element name="map_id"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_lib_asset">
+    <sys_ux_lib_asset action="INSERT_OR_UPDATE">
+        <bundled_asset>false</bundled_asset>
+        <category>component</category>
+        <checksum>0ec89f3fbb1f640347c63dde61ca454f</checksum>
+        <config_option/>
+        <content>import*as e from"/uxasset/externals/@servicenow/ui-renderer-snabbdom/index.jsdbx";
+import*as t from"/uxasset/externals/@servicenow/ui-core/index.jsdbx";
+/*__ESM_BODY_START__*/
+var a={d:(e,t)=&gt;{for(var r in t)a.o(t,r)&amp;&amp;!a.o(e,r)&amp;&amp;Object.defineProperty(e,r,{enumerable:!0,get:t[r]})},o:(e,t)=&gt;Object.prototype.hasOwnProperty.call(e,t),r:e=&gt;{"undefined"!=typeof Symbol&amp;&amp;Symbol.toStringTag&amp;&amp;Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})}},r={};a.r(r);const l=(e=&gt;{var t={};return a.d(t,e),t})({createElement:()=&gt;{const t=e.default&amp;&amp;e.__esModule;return t?e.default.createElement:e.createElement||e.default&amp;&amp;e.default.createElement},default:()=&gt;{const t=e.default&amp;&amp;e.__esModule;return t?e.default&amp;&amp;e.default.default?e.default.default:e.default:t?e.default.default:e.default?e.default.default?e.default.default:e.default:e}});const o=(e=&gt;{var t={};return a.d(t,e),t})({createCustomElement:()=&gt;{const e=t.default&amp;&amp;t.__esModule;return e?t.default.createCustomElement:t.createCustomElement||t.default&amp;&amp;t.default.createCustomElement}});(0,o.createCustomElement)("x-1739800-basic-gauge",{renderer:{type:l.default},view:()=&gt;(0,l.createElement)("div",null,(0,l.createElement)("h3",null,"Performance Meter"),(0,l.createElement)("canvas",{id:"gauge",width:"200",height:"100"})),renderedCallback(e){let{shadowRoot:t}=e;const a=t.getElementById("gauge");if(!a)return void console.error("Canvas element not found.");const r=document.createElement("script");r.src="/script.do?sysparm_resource=x_1739800_estimato.gauge.min.js",r.onload=()=&gt;{if("undefined"==typeof Gauge)return void console.error("Gauge.js failed to load.");const e=new Gauge(a).setOptions({angle:.15,lineWidth:.44,radiusScale:1,pointer:{length:.6,strokeWidth:.035,color:"#000000"},limitMax:!1,limitMin:!1,colorStart:"#6fadcf",colorStop:"#8fc0da",strokeColor:"#e0e0e0",generateGradient:!0,highDpiSupport:!0});e.maxValue=100,e.setMinValue(0),e.animationSpeed=32,e.set(75)},t.appendChild(r)}}),window.__TECTONIC__x_1739800_sample_chart_js=r;
+/*__ESM_BODY_END__*/
+//# sourceMappingURL=/uxasset/externals/x-1739800-sample-chart-js/index.min.js.map.jsdbx</content>
+        <content_meta>{"tectonicVersion":"27.4.5","imports":[{"kind":"import-statement","path":"/uxasset/externals/@servicenow/ui-core/index.jsdbx"},{"kind":"import-statement","path":"/uxasset/externals/@servicenow/ui-renderer-snabbdom/index.jsdbx"}],"exports":[]}</content_meta>
+        <dependencies/>
+        <device_type/>
+        <es_module>true</es_module>
+        <is_attachment>false</is_attachment>
+        <mime_type>application/javascript</mime_type>
+        <name>x-1739800-sample-chart-js/index</name>
+        <sys_class_name>sys_ux_lib_asset</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-04 09:18:12</sys_created_on>
+        <sys_id>df0919ec4d82b1ed9712a86a7e734c19</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>x-1739800-sample-chart-js/index</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_lib_asset_df0919ec4d82b1ed9712a86a7e734c19</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-05 06:21:43</sys_updated_on>
+    </sys_ux_lib_asset>
+</record_update>

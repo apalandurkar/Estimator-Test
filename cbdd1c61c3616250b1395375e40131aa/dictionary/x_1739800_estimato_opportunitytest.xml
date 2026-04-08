@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="672fd429c3a16250b1395375e4013197" label="OpportunityTest" max_length="40" name="x_1739800_estimato_opportunitytest" text_index="true" type="collection">
+        <element label="Amount Unit Type" max_length="40" name="amount_unit" type="string"/>
+        <element attributes="omit_sys_original=true" label="Amount Unit Type" max_length="20" name="amount_unit_type" type="currency"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Bonus" max_length="40" name="bonus" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="User Email" max_length="40" name="user_email" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Incentive Date" max_length="40" name="incentive_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" label="Order Type" max_length="40" name="order_type" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Commistion" max_length="40" name="commistion" type="string"/>
+        <element label="Amount" max_length="15" name="amount" type="decimal"/>
+        <element label="Incentives" max_length="255" name="incentives" type="string"/>
+        <element display="true" label="New Amount" max_length="40" name="new_amount" type="string"/>
+    </element>
+</database>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_lib_component_m2m_asset">
+    <sys_ux_lib_component_m2m_asset action="INSERT_OR_UPDATE">
+        <asset display_value="sample-chart-js/index">30d82cf5bae2bc3fe969a66373aee681</asset>
+        <component display_value="x-1739800-sample-chart-js">c331a73c24d7a88d909ce07c985c7911</component>
+        <sys_class_name>sys_ux_lib_component_m2m_asset</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-07-28 09:09:11</sys_created_on>
+        <sys_id>6db7d0f673c5e9bab914216195412b8d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_lib_component_m2m_asset_6db7d0f673c5e9bab914216195412b8d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-07-28 09:16:00</sys_updated_on>
+    </sys_ux_lib_component_m2m_asset>
+</record_update>

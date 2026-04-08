@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="21a95172c369e650b1395375e40131fa" label="Oauth Tokens" max_length="40" name="x_1739800_estimato_oauth_tokens" text_index="true" type="collection">
+        <element label="Access Token" max_length="255" name="access_token" type="string"/>
+        <element label="Refresh Token" max_length="255" name="refresh_token" type="string"/>
+    </element>
+</database>

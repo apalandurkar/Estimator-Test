@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script/>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_1739800_estimato_xactly_estimator_graph.do</endpoint>
+        <html><![CDATA[<g:ui_page>
+  <head>
+    <!-- Sets the viewport for proper scaling on all devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Loads Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Loads Chart.js for creating charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Loads the Inter font from Google Fonts. Note the escaped ampersand (&amp;) for XML compatibility. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="text-2xl sm:text-3xl font-bold text-center text-gray-900 mb-8">Xactly Estimator Summary</h1>
+
+      <!-- Message area for notifications, initially hidden -->
+      <div id="message-area" class="hidden text-center bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+        <span class="block sm:inline">Recalculating... Please wait.</span>
+      </div>
+
+      <!-- Loading indicator -->
+      <div id="loading" class="text-center text-gray-500">
+          <p>Loading Estimator Data...</p>
+      </div>
+
+      <!-- Charts container, hidden until data is loaded -->
+      <div id="charts-container" class="hidden">
+        <!-- Grid for charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+          <!-- Main chart taking up more space -->
+          <div class="lg:col-span-3 bg-white p-6 rounded-xl shadow-md">
+            <canvas id="xactlyChart"></canvas>
+          </div>
+          <!-- Gauge and Trend charts in the remaining space -->
+          <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <canvas id="attainmentGauge"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <canvas id="monthlyTrend"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="text-center">
+          <button onclick="recalculateEstimate()" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 ease-in-out shadow-lg hover:shadow-xl">
+            ]]>🔄<![CDATA[ Recalculate Estimate
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Store chart instances to destroy them before re-rendering
+      let xactlyBarChart, attainmentDoughnutChart, monthlyLineChart;
+
+      // Mock GlideAjax for demonstration purposes outside of ServiceNow
+      // In a real ServiceNow environment, the native GlideAjax object would be used.
+      class MockGlideAjax {
+        constructor(processor) {
+          this.processor = processor;
+          this.params = {};
+        }
+        addParam(name, value) {
+          this.params[name] = value;
+        }
+        getXMLAnswer(callback) {
+          console.log(`Mocking GlideAjax call to '${this.processor}' with params:`, this.params);
+          // Simulate a network delay
+          setTimeout(() => {
+            // Simulate receiving data from the server
+            const mockResponse = {
+              commission: Math.floor(Math.random() * 2000) + 500,
+              bonus: Math.floor(Math.random() * 1000) + 200,
+              incentives: Math.floor(Math.random() * 1500) + 300,
+              attainment: Math.floor(Math.random() * 50) + 50,
+              trend: Array.from({length: 5}, () => Math.floor(Math.random() * 800) + 1400)
+            };
+            callback(JSON.stringify(mockResponse));
+          }, 1000);
+        }
+      }
+
+      // Use the actual GlideAjax if it exists, otherwise use the mock
+      const GlideAjax = window.GlideAjax || MockGlideAjax;
+
+      function fetchEstimatorData() {
+        // Show loading indicator
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('charts-container').style.display = 'none';
+
+        var ga = new GlideAjax('XactlyEstimatorAjax');
+        ga.addParam('sysparm_name', 'getEstimatorData');
+        // In a real instance, g_form might be available. This safely handles both cases.
+        // const sysId = typeof g_form !== 'undefined' ? g_form.getUniqueValue() : getParameterByName('sys_id');
+        // ga.addParam('sysparm_sys_id', sysId);
+        
+        ga.getXMLAnswer(function(response) {
+          try {
+            const data = JSON.parse(response);
+            renderAllCharts(data);
+             // Hide loading and show charts
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('charts-container').style.display = 'block';
+          } catch (e) {
+            console.error("Failed to parse estimator data:", e);
+            document.getElementById('loading').innerText = 'Error loading data. Please try again.';
+          }
+        });
+      }
+
+      function renderAllCharts(data) {
+        // Destroy existing charts if they exist to prevent canvas conflicts
+        if (xactlyBarChart) xactlyBarChart.destroy();
+        if (attainmentDoughnutChart) attainmentDoughnutChart.destroy();
+        if (monthlyLineChart) monthlyLineChart.destroy();
+
+        renderChart(data);
+        renderGauge(data.attainment);
+        renderLineGraph(data.trend);
+      }
+
+      function renderChart(data) {
+        const ctx = document.getElementById('xactlyChart').getContext('2d');
+        xactlyBarChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Commission', 'Bonus', 'Incentive'],
+            datasets: [{
+              label: 'USD',
+              data: [data.commission, data.bonus, data.incentives],
+              backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6'],
+              borderRadius: 8,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: 'Estimated Incentive Breakdown',
+                font: { size: 18, weight: '600' },
+                padding: { top: 10, bottom: 20 }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { drawBorder: false } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      function renderGauge(attainment) {
+        const ctx = document.getElementById('attainmentGauge').getContext('2d');
+        attainmentDoughnutChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Attainment', 'Remaining'],
+            datasets: [{
+              data: [attainment, 100 - attainment],
+              backgroundColor: ['#22c55e', '#e5e7eb'],
+              borderColor: '#ffffff',
+              borderWidth: 4,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            circumference: 180,
+            rotation: -90,
+            cutout: '70%',
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: `Attainment: ${attainment}%`,
+                font: { size: 16, weight: '600' },
+                 padding: { top: 10, bottom: -10 }
+              }
+            }
+          }
+        });
+      }
+
+      function renderLineGraph(trendData) {
+        const ctx = document.getElementById('monthlyTrend').getContext('2d');
+        monthlyLineChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug'],
+            datasets: [{
+              label: 'Estimated Incentives',
+              data: trendData || [1500, 1800, 1700, 1900, 2100], // Use fetched data or fallback
+              borderColor: '#ef4444',
+              backgroundColor: 'rgba(239, 68, 68, 0.1)',
+              fill: true,
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: 'Incentive Trend',
+                font: { size: 16, weight: '600' },
+                padding: { top: 10, bottom: 20 }
+              }
+            },
+            scales: {
+              y: { beginAtZero: false, grid: { drawBorder: false } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      function recalculateEstimate() {
+        const messageArea = document.getElementById('message-area');
+        messageArea.style.display = 'block';
+        messageArea.firstElementChild.innerText = "Calling server to recalculate estimate...";
+        
+        // This is where you would trigger the actual recalculation logic,
+        // likely another GlideAjax call. We'll simulate it here.
+        setTimeout(() => {
+          messageArea.firstElementChild.innerText = "Recalculation complete. Fetching updated data...";
+          fetchEstimatorData(); // Fetch new data after recalculating
+          // Hide the message after a few seconds
+          setTimeout(() => {
+            messageArea.style.display = 'none';
+          }, 2000);
+        }, 1500);
+      }
+      
+      // Initial data fetch when the page loads
+      document.addEventListener('DOMContentLoaded', fetchEstimatorData);
+
+    </script>
+  </body>
+</g:ui_page>]]></html>
+        <name>xactly_estimator_graph</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-09 04:57:31</sys_created_on>
+        <sys_id>c40144d1c3062e10b1395375e4013160</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>xactly_estimator_graph</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ui_page_c40144d1c3062e10b1395375e4013160</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-09 04:57:31</sys_updated_on>
+    </sys_ui_page>
+</record_update>

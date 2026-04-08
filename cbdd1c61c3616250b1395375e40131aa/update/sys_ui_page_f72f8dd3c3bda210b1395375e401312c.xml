@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[// commission_bonus_graphs UI Page Client Script
+/*window.addEventListener('DOMContentLoaded', function() {
+    // Get data from scratchpad
+    var estimatedComm = parseFloat(g_scratchpad.estimated_commission) || 0;
+    var currentComm = parseFloat(g_scratchpad.current_commission) || 0;
+    var estimatedBonus = parseFloat(g_scratchpad.estimated_bonus) || 0;
+    var currentBonus = parseFloat(g_scratchpad.current_bonus) || 0;
+
+    // Commission Graph
+    new Chart(document.getElementById('commissionGraph'), {
+        type: 'bar',
+        data: {
+            labels: ['Estimated', 'Current'],
+            datasets: [{
+                label: 'Commission',
+                data: [estimatedComm, currentComm],
+                backgroundColor: ['#4e79a7', '#f28e2b'],
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Bonus Graph
+    new Chart(document.getElementById('bonusGraph'), {
+        type: 'bar',
+        data: {
+            labels: ['Estimated', 'Current'],
+            datasets: [{
+                label: 'Bonus',
+                data: [estimatedBonus, currentBonus],
+                backgroundColor: ['#59a14f', '#e15759'],
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+});
+*/
+]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_1739800_estimato_commission_bonus_graphs.do</endpoint>
+        <html><![CDATA[<!-- commission_bonus_graphs UI Page HTML --> <!--
+<canvas id="commissionGraph" width="400" height="100" style="margin-bottom:30px"></canvas>
+<canvas id="bonusGraph" width="400" height="100"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+    <div>
+        <p>My Content</p>
+    </div>
+</j:jelly>]]></html>
+        <name>commission_bonus_graphs</name>
+        <processing_script><![CDATA[// commission_bonus_graphs UI Page Server Script
+/*var gr = new GlideRecord('x_1739800_estimato_opportunitytest');
+if (gr.get(gs.getParameter('sys_id'))) {
+    // Pass values to client side
+    g_scratchpad.estimated_commission = gr.getValue('estimated_commission');
+    g_scratchpad.current_commission = gr.getValue('current_commission');
+    g_scratchpad.estimated_bonus = gr.getValue('estimated_bonus');
+    g_scratchpad.current_bonus = gr.getValue('current_bonus');
+} else {
+    g_scratchpad.estimated_commission = 0;
+    g_scratchpad.current_commission = 0;
+    g_scratchpad.estimated_bonus = 0;
+    g_scratchpad.current_bonus = 0;
+}
+*/]]></processing_script>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-03 04:51:32</sys_created_on>
+        <sys_id>f72f8dd3c3bda210b1395375e401312c</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>commission_bonus_graphs</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ui_page_f72f8dd3c3bda210b1395375e401312c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-03 05:27:52</sys_updated_on>
+    </sys_ui_page>
+</record_update>

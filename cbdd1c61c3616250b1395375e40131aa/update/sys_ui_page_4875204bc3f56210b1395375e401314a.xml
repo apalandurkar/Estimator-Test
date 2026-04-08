@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[function fetchPayload() {
+  var sysId = document.getElementById('recordSysId').value;
+  if (!sysId) {
+    alert("Please enter a sys_id.");
+    return;
+  }
+
+  var ga = new GlideAjax('EstIntegration');
+  ga.addParam('sysparm_name', 'getDynamicPayload');
+  ga.addParam('sys_id', sysId);
+  ga.getXMLAnswer(function(response) {
+    try {
+      var prettyJSON = JSON.stringify(JSON.parse(response), null, 2);
+      document.getElementById('outputBox').innerText = prettyJSON;
+    } catch (e) {
+      document.getElementById('outputBox').innerText = 'Error parsing response: ' + e;
+    }
+  });
+}]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_1739800_estimato_commission_chart.do</endpoint>
+        <html><![CDATA[<g2:ui_page>
+  <div>
+    <h2>Estimator Payload</h2>
+    <input type="text" id="recordSysId" placeholder="Enter Record sys_id" />
+    <button onclick="fetchPayload()">Get Payload</button>
+    <pre id="outputBox"></pre>
+  </div>
+</g2:ui_page>
+<style>
+  div {
+    padding: 20px;
+    font-family: monospace;
+  }
+
+  input {
+    width: 60%;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+
+  button {
+    padding: 8px 12px;
+    margin-left: 10px;
+  }
+
+  pre {
+    background: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+</style>
+]]></html>
+        <name>commission_chart</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-02 07:16:49</sys_created_on>
+        <sys_id>4875204bc3f56210b1395375e401314a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>commission_chart</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ui_page_4875204bc3f56210b1395375e401314a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-02 07:35:57</sys_updated_on>
+    </sys_ui_page>
+</record_update>

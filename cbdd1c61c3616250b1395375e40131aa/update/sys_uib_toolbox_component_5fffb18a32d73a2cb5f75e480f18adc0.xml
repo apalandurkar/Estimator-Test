@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_toolbox_component">
+    <sys_uib_toolbox_component action="INSERT_OR_UPDATE">
+        <component_config>{}</component_config>
+        <config_layout/>
+        <description>A description of my component</description>
+        <external_configuration_sources>[]</external_configuration_sources>
+        <group/>
+        <group_category/>
+        <group_icon/>
+        <icon/>
+        <image_icon display_value="sn_tile_icon/x-1739800-sn-dealhealth.svg">3ca2ecce5b1f0eb16bdcaf28fa0b4e40</image_icon>
+        <internal_component>false</internal_component>
+        <label>dealhealthv1</label>
+        <macroponent display_value="dealhealthv1">03c7cb988a3ae493d403a80c3c6179d6</macroponent>
+        <order>0</order>
+        <required_translations/>
+        <scripted_config_policy/>
+        <sys_class_name>sys_uib_toolbox_component</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-03-20 08:34:26</sys_created_on>
+        <sys_id>5fffb18a32d73a2cb5f75e480f18adc0</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>dealhealthv1</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_uib_toolbox_component_5fffb18a32d73a2cb5f75e480f18adc0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-04-06 09:32:15</sys_updated_on>
+    </sys_uib_toolbox_component>
+    <sys_translated_text action="delete_multiple" query="documentkey=5fffb18a32d73a2cb5f75e480f18adc0"/>
+</record_update>

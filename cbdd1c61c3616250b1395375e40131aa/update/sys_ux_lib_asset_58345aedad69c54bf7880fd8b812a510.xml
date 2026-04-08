@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_lib_asset">
+    <sys_ux_lib_asset action="INSERT_OR_UPDATE">
+        <bundled_asset>false</bundled_asset>
+        <category>component</category>
+        <checksum>3b426e2c5882a473c8d465d2a650a107</checksum>
+        <config_option/>
+        <content>import*as e from"/uxasset/externals/@servicenow/ui-renderer-snabbdom/index.jsdbx";
+import*as t from"/uxasset/externals/@servicenow/ui-core/index.jsdbx";
+/*__ESM_BODY_START__*/
+var a={d:(e,t)=&gt;{for(var l in t)a.o(t,l)&amp;&amp;!a.o(e,l)&amp;&amp;Object.defineProperty(e,l,{enumerable:!0,get:t[l]})},o:(e,t)=&gt;Object.prototype.hasOwnProperty.call(e,t),r:e=&gt;{"undefined"!=typeof Symbol&amp;&amp;Symbol.toStringTag&amp;&amp;Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})}},l={};a.r(l);const r=(e=&gt;{var t={};return a.d(t,e),t})({createElement:()=&gt;{const t=e.default&amp;&amp;e.__esModule;return t?e.default.createElement:e.createElement||e.default&amp;&amp;e.default.createElement},default:()=&gt;{const t=e.default&amp;&amp;e.__esModule;return t?e.default&amp;&amp;e.default.default?e.default.default:e.default:t?e.default.default:e.default?e.default.default?e.default.default:e.default:e}});const u=(e=&gt;{var t={};return a.d(t,e),t})({createCustomElement:()=&gt;{const e=t.default&amp;&amp;t.__esModule;return e?t.default.createCustomElement:t.createCustomElement||t.default&amp;&amp;t.default.createCustomElement}});(0,u.createCustomElement)("xactly-auth-button",{renderer:{type:r.default},view:()=&gt;(0,r.createElement)("div",null,(0,r.createElement)("button",{className:"xactly-auth-btn","on-click":()=&gt;{window.open("https://api.xactlycorp.com/api/oauth2/authorize?consumer=estconsumer&amp;api=estimator&amp;client_id=EstClient","xactlyAuthPopup","width=500,height=700")}},"Login with Xactly"))}),window.__TECTONIC__ui_component=l;
+/*__ESM_BODY_END__*/
+//# sourceMappingURL=/uxasset/externals/ui-component/index.min.js.map.jsdbx</content>
+        <content_meta>{"tectonicVersion":"27.4.5","imports":[{"kind":"import-statement","path":"/uxasset/externals/@servicenow/ui-core/index.jsdbx"},{"kind":"import-statement","path":"/uxasset/externals/@servicenow/ui-renderer-snabbdom/index.jsdbx"}],"exports":[]}</content_meta>
+        <dependencies/>
+        <device_type/>
+        <es_module>true</es_module>
+        <is_attachment>false</is_attachment>
+        <mime_type>application/javascript</mime_type>
+        <name>ui-component/index</name>
+        <sys_class_name>sys_ux_lib_asset</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-25 09:11:33</sys_created_on>
+        <sys_id>58345aedad69c54bf7880fd8b812a510</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>ui-component/index</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_ux_lib_asset_58345aedad69c54bf7880fd8b812a510</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-07-23 04:47:52</sys_updated_on>
+    </sys_ux_lib_asset>
+</record_update>

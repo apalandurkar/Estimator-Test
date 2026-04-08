@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1739800_estimato.GetOpportunityCommissions</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>GetOpportunityCommissions</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var GetOpportunityCommissions = Class.create();
+GetOpportunityCommissions.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+  getValues: function() {
+    var sys_id = this.getParameter('sysparm_sys_id');
+    var result = {
+      commission: 0,
+      bonus: 0,
+      incentive: 0
+    };
+    if (sys_id) {
+      var gr = new GlideRecord('x_1739800_estimato_opportunitytest');
+      if (gr.get(sys_id)) {
+        result.commission = gr.commistion || 0;
+        result.bonus = gr.bonus || 0;
+        result.incentive = gr.incentives || 0;
+      }
+    }
+    return new JSON().encode(result);
+  }
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-06-02 07:03:00</sys_created_on>
+        <sys_id>8da4e4c3c3f56210b1395375e4013116</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>GetOpportunityCommissions</sys_name>
+        <sys_package display_value="Estimator_Test" source="x_1739800_estimato">cbdd1c61c3616250b1395375e40131aa</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Estimator_Test">cbdd1c61c3616250b1395375e40131aa</sys_scope>
+        <sys_update_name>sys_script_include_8da4e4c3c3f56210b1395375e4013116</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-06-02 07:03:00</sys_updated_on>
+    </sys_script_include>
+</record_update>
